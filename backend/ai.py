@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from google import genai
 from google.genai import types
+import json
 
 load_dotenv()
 
@@ -10,16 +11,25 @@ client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
 def analyze_image(image, mime_type):
     prompt = """
-    Read the handwritten maths question and attempted solution.
+    Analyze the maths question and the student's attempted solution.
 
-    Extract:
-    1. Original question
-    2. Student's solution steps
-    3. First incorrect step
-    4. Reason for the mistake
-    5. Correct solution
+    Return the following information:
+    {
+        "question": "",
+        "student_steps": [],
+        "incorrect_step": "",
+        "concept": "",
+        "misconception": "",
+        "correct_solution": [],
+        "correct_answer": "",
+        "first_hint": ""
+    }
 
-    If the handwriting is unclear, mention it.
+    Keep the student's original steps unchanged.
+    Treat the misconception as a possible reason, not a confirmed fact.
+    If there is no mistake, set incorrect_step to null.
+    The first hint should guide the student without revealing the answer.
+    Do not guess unclear handwriting.
     """
 
     response = client.models.generate_content(
@@ -30,7 +40,10 @@ def analyze_image(image, mime_type):
                 data=image,
                 mime_type=mime_type
             )
-        ]
+        ],
+        config={
+            "response_mime_type": "application/json"
+        }
     )
 
-    return response.text
+    return json.loads(response.text)

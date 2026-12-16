@@ -6,6 +6,8 @@ function App() {
   const [image, setImage] = useState(null);
   const [result, setResult] = useState("");
   const [loading, setLoading] = useState(false);
+  const [sessionId, setSessionId] = useState("");
+const [question, setQuestion] = useState("");
 
   async function analyzeImage() {
     if (!image) {
@@ -29,7 +31,9 @@ function App() {
       }
 
       const data = await response.json();
-      setResult(data.analysis);
+      setSessionId(data.session_id);
+setQuestion(data.question);
+setResult(data.hint);
     } catch {
       setResult("Something went wrong. Please try again.");
     } finally {
@@ -51,6 +55,7 @@ function App() {
       <button onClick={analyzeImage} disabled={loading}>
         {loading ? "Analyzing..." : "Analyze"}
       </button>
+      {question && <h3>{question}</h3>}
 
       <pre style={{ whiteSpace: "pre-wrap" }}>{result}</pre>
     </div>
