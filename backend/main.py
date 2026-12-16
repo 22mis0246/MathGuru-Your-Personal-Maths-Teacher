@@ -1,6 +1,6 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
-
+from ai import analyze_image
 app = FastAPI()
 
 app.add_middleware(
@@ -15,3 +15,10 @@ app.add_middleware(
 @app.get("/")
 def home():
     return {"message": "MathGuru API is running"}
+
+@app.post("/analyze")
+async def analyze(file: UploadFile = File(...)):
+    image = await file.read()
+    result = analyze_image(image, file.content_type)
+
+    return {"analysis": result}
