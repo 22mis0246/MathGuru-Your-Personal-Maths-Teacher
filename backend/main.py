@@ -38,7 +38,9 @@ async def analyze(file: UploadFile = File(...)):
         "history": [
     {"tutor": result["first_hint"]}
 ],
+"phase": "learning",
         "completed": False
+        
     }
 
     return {
@@ -56,8 +58,8 @@ def chat(request: ChatRequest):
     if not request.message.strip():
         raise HTTPException(400, "Message cannot be empty")
 
-    if session.get("solved"):
-        raise HTTPException(400, "Problem already solved")
+    if session["completed"]:
+        raise HTTPException(400, "Learning session completed")
 
     stage = session["stage"]
 
@@ -81,11 +83,16 @@ def chat(request: ChatRequest):
         "tutor": reply
     })
 
-    if status == "solved":
-        session["solved"] = True
+    if status == "practice":
+        session["phase"] = "practice"
+        session["stage"] = 1
+
+    elif status == "mastered":
+        session["completed"] = True
 
     return {
-        "reply": reply,
-        "stage": session["stage"],
-        "status": status
+    "reply": reply,
+    "stage": session["stage"],
+    "status": status,
+    "phase": session["phase"]
     }

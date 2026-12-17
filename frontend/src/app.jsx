@@ -86,7 +86,7 @@ function App() {
       setStage(data.stage);
       setMessage("");
 
-      if (data.status === "solved") {
+      if (data.status === "mastered") {
         setSolved(true);
       }
     } catch {
@@ -147,7 +147,9 @@ function App() {
             </form>
           )}
 
-          {solved && <h3>Great work! Problem solved.</h3>}
+          {solved && (
+            <h3>Great work! You have understood the concept.</h3>
+          )}
         </div>
       )}
 
