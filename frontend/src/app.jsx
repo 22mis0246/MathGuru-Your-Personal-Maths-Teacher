@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./app.css";
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 function App() {
   const [image, setImage] = useState(null);
@@ -52,7 +53,7 @@ function App() {
     setError("");
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/analyze", {
+      const response = await fetch(`${API_URL}/analyze`,  {
         method: "POST",
         body: formData
       });
@@ -86,7 +87,7 @@ function App() {
     setError("");
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/chat", {
+      const response = await fetch(`${API_URL}/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"
