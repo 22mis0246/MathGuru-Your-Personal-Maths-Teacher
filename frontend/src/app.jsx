@@ -1,5 +1,9 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./app.css";
+import ReactMarkdown from "react-markdown";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
+import "katex/dist/katex.min.css";
 const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 
 function App() {
@@ -304,7 +308,14 @@ function App() {
             <aside className="sidebar">
               <div className="panel">
                 <h3>📝 Your question</h3>
-                <p className="question-text">{question}</p>
+                <div className="question-text">
+  <ReactMarkdown
+    remarkPlugins={[remarkMath]}
+    rehypePlugins={[rehypeKatex]}
+  >
+    {question}
+  </ReactMarkdown>
+</div>
 
                 {preview && (
                   <img
@@ -399,7 +410,14 @@ function App() {
                       <strong>
                         {msg.role === "tutor" ? "MathGuru" : "You"}
                       </strong>
-                      <p>{msg.text}</p>
+                      <div className="message-content">
+  <ReactMarkdown
+    remarkPlugins={[remarkMath]}
+    rehypePlugins={[rehypeKatex]}
+  >
+    {msg.text}
+  </ReactMarkdown>
+</div>
                     </div>
                   </div>
                 ))}

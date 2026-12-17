@@ -1066,3 +1066,37 @@ footer {
     scroll-behavior: auto !important;
   }
 }
+/* Mathematical equation rendering */
+
+.message-content {
+  font-size: 15px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.message-content p + p {
+  margin-top: 10px;
+}
+
+.message-content ul,
+.message-content ol {
+  padding-left: 22px;
+  margin: 10px 0;
+}
+
+.message-content .katex,
+.question-text .katex {
+  font-size: 1.1em;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 10px 0;
+}
+
+.message-content .katex-display {
+  background: #ffffff80;
+  border-radius: 10px;
+  margin: 12px 0;
+}
